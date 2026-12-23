@@ -12,8 +12,13 @@ const TELEGRAM_CHAT_ID = process.env.TELEGRAM_CHAT_ID;
 app.use(cors());
 app.use(express.json());
 
-// Health check
+// Health check (root)
 app.get('/', (req, res) => {
+  res.json({ ok: true, service: 'vodacom-backend' });
+});
+
+// Health check (dedicated path for Railway healthcheck)
+app.get('/health', (req, res) => {
   res.json({ ok: true, service: 'vodacom-backend' });
 });
 
